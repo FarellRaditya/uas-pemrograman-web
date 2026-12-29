@@ -1,0 +1,356 @@
+/* ===== Reset & variabel (tema terang = default) ===== */
+:root {
+    --warna-utama: #2f7d4f;
+    --warna-utama-gelap: #24633e;
+    --warna-header: #2f7d4f;
+    --warna-link: #2f7d4f;
+    --warna-bg: #f4f6f5;
+    --warna-surface: #ffffff;
+    --warna-teks: #1f2933;
+    --warna-muted: #6b7a74;
+    --warna-border: #d9dfdc;
+    --warna-error: #c0392b;
+    --warna-error-bg: #fdecea;
+    --warna-sukses: #1e8449;
+    --warna-sukses-bg: #e8f6ee;
+}
+
+/* ===== Tema gelap ===== */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --warna-utama: #2f8554;
+    --warna-utama-gelap: #3a9a63;
+    --warna-header: #1f4d33;
+    --warna-link: #6fd39a;
+    --warna-bg: #121715;
+    --warna-surface: #1c2421;
+    --warna-teks: #e6ece9;
+    --warna-muted: #9aaba3;
+    --warna-border: #33403a;
+    --warna-error: #ff8a7a;
+    --warna-error-bg: #3a1f1c;
+    --warna-sukses: #6fd39a;
+    --warna-sukses-bg: #173326;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--warna-bg);
+    color: var(--warna-teks);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: var(--warna-link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ===== Header & navigasi (Flexbox) ===== */
+header {
+    background: var(--warna-header);
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+header nav a {
+    color: #fff;
+}
+
+/* ===== Konten utama ===== */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+main section {
+    background: var(--warna-surface);
+    border: 1px solid var(--warna-border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+main section h1,
+main section h2 {
+    margin-bottom: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 16px;
+    background: var(--warna-surface);
+    border-top: 1px solid var(--warna-border);
+    font-size: 14px;
+}
+
+/* ===== Form ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--warna-border);
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--warna-surface);
+    color: var(--warna-teks);
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+button,
+.btn {
+    display: inline-block;
+    background: var(--warna-utama);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    text-align: center;
+}
+
+button:hover,
+.btn:hover {
+    background: var(--warna-utama-gelap);
+    text-decoration: none;
+}
+
+/* Form filter/pencarian: sejajar horizontal */
+form.filter {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+form.filter input,
+form.filter select {
+    flex: 1 1 180px;
+    width: auto;
+}
+
+/* Form kecil di dalam tabel */
+form.inline {
+    display: block;
+}
+
+form.inline select {
+    width: auto;
+    padding: 6px;
+}
+
+/* ===== Pesan ===== */
+.error {
+    color: var(--warna-error);
+    background: var(--warna-error-bg);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+.sukses {
+    color: var(--warna-sukses);
+    background: var(--warna-sukses-bg);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+}
+
+/* ===== Dashboard (Grid) ===== */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: var(--warna-bg);
+    border: 1px solid var(--warna-border);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.card h2 {
+    font-size: 36px;
+    color: var(--warna-link);
+}
+
+/* ===== Katalog publik (Grid) ===== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.card-produk {
+    background: var(--warna-surface);
+    border: 1px solid var(--warna-border);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card-produk img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.card-produk small {
+    color: var(--warna-muted);
+}
+
+.card-produk .btn {
+    margin-top: auto;
+}
+
+.habis {
+    margin-top: auto;
+    color: var(--warna-error);
+    font-weight: bold;
+}
+
+/* ===== Tabel ===== */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+}
+
+th,
+td {
+    padding: 10px;
+    border-bottom: 1px solid var(--warna-border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: var(--warna-bg);
+}
+
+/* Halaman kategori tidak memakai .table-wrap */
+main section > table {
+    display: block;
+    overflow-x: auto;
+}
+
+/* ===== Tombol ganti tema ===== */
+.btn-tema {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+.btn-tema:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Dipakai di halaman tanpa header (login, register) */
+.btn-tema.melayang {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    background: var(--warna-surface);
+    color: var(--warna-teks);
+    border-color: var(--warna-border);
+}
+
+.btn-tema.melayang:hover {
+    background: var(--warna-bg);
+}
+
+/* ===== Responsif (Media Queries) ===== */
+@media (max-width: 992px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 16px 10px;
+    }
+
+    main section {
+        padding: 14px;
+    }
+}
